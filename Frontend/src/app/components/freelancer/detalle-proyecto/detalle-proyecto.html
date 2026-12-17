@@ -31,8 +31,9 @@
       <h2 class="h6 fw-medium mb-3" style="color:#cde0f0;">Enviar propuesta</h2>
       <form [formGroup]="form" (ngSubmit)="enviar()" class="animate__animated animate__fadeIn" style="max-width:680px;">
         <div class="mb-3">
-          <label class="form-label small" style="color:#6e8fa8;">Tu mensaje al cliente *</label>
-          <textarea 
+          <label class="form-label small" style="color:#6e8fa8;" for="detalle-proyecto-mensaje">Tu mensaje al cliente *</label>
+          <textarea
+            id="detalle-proyecto-mensaje" 
             maxlength="1000"
             class="form-control" 
             rows="4" 
@@ -50,10 +51,11 @@
         </div>
 
         <div class="mb-3" style="max-width:280px;">
-          <label class="form-label small" style="color:#6e8fa8;">Monto propuesto (USD) *</label>
+          <label class="form-label small" style="color:#6e8fa8;" for="detalle-proyecto-monto-propuesto">Monto propuesto (USD) *</label>
           <div class="input-group">
             <span class="input-group-text" style="background-color:#1c2d3c;border-color:#1b3042;color:#6e8fa8;">$</span>
-            <input 
+            <input
+              id="detalle-proyecto-monto-propuesto" 
               type="number" 
               class="form-control" 
               formControlName="monto_propuesto" 

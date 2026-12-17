@@ -3,8 +3,8 @@
 
     <form [formGroup]="form" class="d-flex gap-2 mb-4">
         <!-- Se agregó maxlength="100" -->
-        <input type="text" class="form-control" formControlName="texto" maxlength="100" placeholder="Buscar por título o descripción..." style="background-color:#cfe2ff;border-color:#b6d4fe;color:#084298;">
-        <select class="form-select" style="max-width:220px;background-color:#162234;border-color:#1c2d3c;color:#cde0f0;" formControlName="id_categoria">
+        <input type="text" class="form-control" formControlName="texto" aria-label="Buscar por título o descripción" maxlength="100" placeholder="Buscar por título o descripción..." style="background-color:#cfe2ff;border-color:#b6d4fe;color:#084298;">
+        <select class="form-select" style="max-width:220px;background-color:#162234;border-color:#1c2d3c;color:#cde0f0;" formControlName="id_categoria" aria-label="Filtrar por categoría">
             <option [ngValue]="null">Todas las categorías</option>
             @for (c of categorias(); track c.id_categoria) {
               <option [ngValue]="c.id_categoria">{{ c.nombre_categoria }}</option>

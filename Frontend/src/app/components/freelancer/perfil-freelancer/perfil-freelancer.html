@@ -49,8 +49,9 @@
         <div class="col-lg-6">
           <h6 class="mb-3">Información personal</h6>
           <div class="mb-3">
-            <label class="form-label small">Nombre completo</label>
+            <label class="form-label small" for="perfil-freelancer-nombre">Nombre completo</label>
             <input
+              id="perfil-freelancer-nombre"
               class="form-control bg-dark text-light border-secondary"
               formControlName="nombre"
               [readonly]="!editando()"
@@ -60,16 +61,18 @@
             }
           </div>
           <div class="mb-3">
-            <label class="form-label small">Correo electrónico</label>
+            <label class="form-label small" for="perfil-freelancer-correo">Correo electrónico</label>
             <input
+              id="perfil-freelancer-correo"
               class="form-control bg-dark text-light border-secondary"
               formControlName="correo"
               readonly
             />
           </div>
           <div>
-            <label class="form-label small">Teléfono</label>
+            <label class="form-label small" for="perfil-freelancer-telefono">Teléfono</label>
             <input
+              id="perfil-freelancer-telefono"
               class="form-control bg-dark text-light border-secondary"
               formControlName="telefono"
               [readonly]="!editando()"
@@ -83,9 +86,10 @@
         <div class="col-lg-6">
           <h6 class="mb-3">Información profesional</h6>
           <div class="mb-3">
-            <label class="form-label small">Profesión</label>
             @if (editando()) {
+              <label class="form-label small" for="perfil-freelancer-profesion">Profesión</label>
               <select
+                id="perfil-freelancer-profesion"
                 class="form-select bg-dark text-light border-secondary"
                 formControlName="id_profesion"
               >
@@ -94,7 +98,9 @@
                 }
               </select>
             } @else {
+              <label class="form-label small" for="perfil-freelancer-profesion-lectura">Profesión</label>
               <input
+                id="perfil-freelancer-profesion-lectura"
                 class="form-control bg-dark text-light border-secondary"
                 [value]="
                   profesiones().find((p) => p.id_profesion === form.value.id_profesion)?.nombre ??
@@ -105,8 +111,9 @@
             }
           </div>
           <div class="mb-3">
-            <label class="form-label small">Años de experiencia</label>
+            <label class="form-label small" for="perfil-freelancer-experiencia">Años de experiencia</label>
             <input
+              id="perfil-freelancer-experiencia"
               type="number"
               class="form-control bg-dark text-light border-secondary"
               formControlName="experiencia"
@@ -126,8 +133,9 @@
       <div class="row mt-4">
         <div class="col-12">
           <div class="mb-3">
-            <label class="form-label small">Descripción</label>
+            <label class="form-label small" for="perfil-freelancer-descripcion">Descripción</label>
             <textarea
+              id="perfil-freelancer-descripcion"
               rows="3"
               class="form-control bg-dark text-light border-secondary"
               formControlName="descripcion"

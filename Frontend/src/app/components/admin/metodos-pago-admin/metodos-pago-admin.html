@@ -35,15 +35,15 @@
         <div class="p-3 rounded-3" style="background-color:#1e1a35;border:1px solid #2a2550;">
             <form [formGroup]="form" (ngSubmit)="guardar()">
                 <div class="mb-3">
-                    <label class="form-label small" style="color:#8e89c4;">Nombre *</label>
-                    <input type="text" class="form-control" formControlName="nombre" maxlength="50" style="background-color:#12102a;border-color:#2a2550;color:#d8d5f5;" placeholder="Ej. Transferencia bancaria">
+                    <label class="form-label small" style="color:#8e89c4;" for="metodos-pago-admin-nombre">Nombre *</label>
+                    <input id="metodos-pago-admin-nombre" type="text" class="form-control" formControlName="nombre" maxlength="50" style="background-color:#12102a;border-color:#2a2550;color:#d8d5f5;" placeholder="Ej. Transferencia bancaria">
                     @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
                         <small class="text-danger">{{ msg(form.controls.nombre) }}</small>
                     }
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small" style="color:#8e89c4;">Descripción *</label>
-                    <textarea class="form-control" rows="2" formControlName="descripcion" maxlength="100" style="background-color:#12102a;border-color:#2a2550;color:#d8d5f5;" placeholder="Breve descripción del método..."></textarea>
+                    <label class="form-label small" style="color:#8e89c4;" for="metodos-pago-admin-descripcion">Descripción *</label>
+                    <textarea id="metodos-pago-admin-descripcion" class="form-control" rows="2" formControlName="descripcion" maxlength="100" style="background-color:#12102a;border-color:#2a2550;color:#d8d5f5;" placeholder="Breve descripción del método..."></textarea>
                     @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
                         <small class="text-danger">{{ msg(form.controls.descripcion) }}</small>
                     }

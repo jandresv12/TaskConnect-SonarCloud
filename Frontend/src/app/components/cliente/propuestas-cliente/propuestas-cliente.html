@@ -41,7 +41,7 @@
       </button>
 
     @if (proyectos().length) {
-      <select class="form-select form-select-sm" style="max-width:360px;background-color:#142b21;border-color:#1c3c2d;color:#cce8d8;" [formControl]="filtroProyecto">
+      <select class="form-select form-select-sm" style="max-width:360px;background-color:#142b21;border-color:#1c3c2d;color:#cce8d8;" [formControl]="filtroProyecto" aria-label="Filtrar por proyecto">
         <!-- Opción que actúa como placeholder -->
         <option [ngValue]="null" disabled>Seleccione el proyecto para ver sus propuestas...</option>
 

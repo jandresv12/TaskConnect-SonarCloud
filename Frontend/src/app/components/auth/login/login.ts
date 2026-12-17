@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
@@ -12,7 +12,7 @@ import { correoValido } from '../../../core/validators/validadores';
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
-export class Login implements OnInit {
+export class Login {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   // private firebaseAuth = inject(FirebaseAuthService);
@@ -32,9 +32,6 @@ export class Login implements OnInit {
 
   cuentasGuardadas = this.auth.cuentasGuardadas;
   loginPruebaDisponible = this.auth.loginPruebaDisponible;
-
-  ngOnInit(): void {
-  }
 
   usarCuenta(idUsuario: number): void {
     if (this.auth.activarCuenta(idUsuario)) {

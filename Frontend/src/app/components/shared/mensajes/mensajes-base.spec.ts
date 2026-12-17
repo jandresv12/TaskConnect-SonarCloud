@@ -38,7 +38,7 @@ describe.each(roles)('Chat del $rol', ({ componente }) => {
     const { chat, http } = abrirChat();
     chat.formMensaje.setValue({ texto: '   ' });
     chat.enviar();
-    http.expectNone(`${api}/mensajes`);
+    expect(http.match(`${api}/mensajes`)).toHaveLength(0);
   });
 
   it('envía el texto sin espacios sobrantes y recarga la conversación', () => {

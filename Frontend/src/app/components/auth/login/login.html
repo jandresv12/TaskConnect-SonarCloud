@@ -42,8 +42,8 @@
           <div class="card-body p-4">
             <form [formGroup]="form" (ngSubmit)="enviar()">
               <div class="mb-3">
-                <label class="form-label small">Correo electrónico</label>
-                <input type="email" class="form-control" formControlName="correo" placeholder="usuario@correo.com" maxlength="100" autocomplete="username">
+                <label class="form-label small" for="login-correo">Correo electrónico</label>
+                <input id="login-correo" type="email" class="form-control" formControlName="correo" placeholder="usuario@correo.com" maxlength="100" autocomplete="username">
                 @if (form.controls.correo.touched && form.controls.correo.invalid) {
                   <small class="text-danger">Ingresa un correo válido.</small>
                 }
@@ -51,9 +51,10 @@
               
               <!-- Actualizada para mostrar la contraseña con un boton-->
               <div class="mb-3">
-                <label class="form-label small">Contraseña</label>
+                <label class="form-label small" for="login-contrasena">Contraseña</label>
                 <div class="input-group">
-                  <input 
+                  <input
+                    id="login-contrasena" 
                     [type]="verContrasena() ? 'text' : 'password'" 
                     class="form-control border-end-0" 
                     formControlName="contrasena" 

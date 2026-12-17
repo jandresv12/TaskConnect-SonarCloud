@@ -5,7 +5,7 @@ import { schemas } from '../orm/entities/index.js';
 import pg from 'pg';
 
 // Igual que en el connection.js anterior: los NUMERIC llegan como número y no como texto
-pg.types.setTypeParser(1700, (valor) => (valor === null ? null : parseFloat(valor)));
+pg.types.setTypeParser(1700, (valor) => (valor === null ? null : Number.parseFloat(valor)));
 
 dotenv.config();
 

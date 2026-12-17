@@ -35,6 +35,7 @@ const caso = (resultado) => ({
 const errorBD = (propiedades) => Object.assign(new Error('QueryFailedError'), propiedades);
 
 const app = express();
+app.disable('x-powered-by');
 app.use(express.json());
 app.use(cuerpoPorDefecto);
 const autenticar = crearAutenticar(tokenService);
@@ -80,7 +81,7 @@ const pedir = async (etiqueta, metodo, ruta, { token, cuerpo, verLlamada } = {})
     headers: { ...(cuerpo && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
     body: cuerpo ? JSON.stringify(cuerpo) : undefined
   });
-  console.log(r.status, etiqueta, '->', (await r.text()).slice(0, 110));
+  console.log(r.status, etiqueta, '->', (await r.text()).replaceAll(/[\r\n]/g, ' ').slice(0, 110));
   if (verLlamada) console.log('      el caso de uso recibió:', JSON.stringify(ultima));
 };
 

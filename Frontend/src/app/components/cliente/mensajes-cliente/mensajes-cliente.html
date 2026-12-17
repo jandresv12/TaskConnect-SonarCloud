@@ -70,7 +70,7 @@
         </div>
 
         <form [formGroup]="formMensaje" (ngSubmit)="enviar()" class="d-flex gap-2 p-3 flex-shrink-0" style="border-top:1px solid #1c3c2d;">
-          <input type="text" class="form-control" style="background-color:#091410;border-color:#1c3c2d;color:#cce8d8;" placeholder="Escribe un mensaje..." formControlName="texto" maxlength="1000" autocomplete="off">
+          <input type="text" class="form-control" style="background-color:#091410;border-color:#1c3c2d;color:#cce8d8;" placeholder="Escribe un mensaje..." formControlName="texto" aria-label="Escribe un mensaje" maxlength="1000" autocomplete="off">
           <button type="submit" class="btn flex-shrink-0" style="background-color:#5DCAA5;color:#04342C;"><i class="fa-solid fa-paper-plane"></i></button>
         </form>
       } @else {

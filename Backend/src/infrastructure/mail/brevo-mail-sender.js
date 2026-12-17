@@ -27,7 +27,8 @@ export class BrevoMailSender extends MailSender {
     });
 
     if (!respuesta.ok) {
-      console.error('Error Brevo:', respuesta.status, await respuesta.text());
+      // Solo el código HTTP: el cuerpo es un dato externo y no debe llegar al log
+      console.error('Error al enviar correo con Brevo. Código HTTP:', Number(respuesta.status));
       throw new ErrorServicioExterno('No se pudo enviar el correo de verificación');
     }
   }

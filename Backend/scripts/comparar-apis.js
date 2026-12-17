@@ -7,7 +7,7 @@ const [, , cCorreo, cClave, fCorreo, fClave, aCorreo, aClave] = process.argv;
 const canonico = (v) =>
   Array.isArray(v) ? v.map(canonico)
     : v && typeof v === 'object'
-      ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonico(v[k])]))
+      ? Object.fromEntries(Object.keys(v).sort((x, y) => x.localeCompare(y)).map((k) => [k, canonico(v[k])]))
       : v;
 
 const primeraDiferencia = (a, b, ruta = '') => {

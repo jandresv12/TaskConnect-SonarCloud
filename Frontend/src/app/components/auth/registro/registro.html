@@ -27,8 +27,8 @@
         </div>
 
         <div class="mb-3">
-          <label class="form-label small">Nombre completo</label>
-                    <input type="text" class="form-control" formControlName="nombre" maxlength="100" autocomplete="name"
+          <label class="form-label small" for="registro-nombre">Nombre completo</label>
+                    <input id="registro-nombre" type="text" class="form-control" formControlName="nombre" maxlength="100" autocomplete="name"
                  placeholder="Ej. Juan Carlos Pérez Mora">
           <small class="text-secondary">2 nombres y 2 apellidos.</small>
           @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
@@ -37,8 +37,8 @@
         </div>
 
         <div class="mb-3">
-          <label class="form-label small">Correo electrónico</label>
-          <input type="email" class="form-control" formControlName="correo" maxlength="100" autocomplete="email"
+          <label class="form-label small" for="registro-correo">Correo electrónico</label>
+          <input id="registro-correo" type="email" class="form-control" formControlName="correo" maxlength="100" autocomplete="email"
                  placeholder="usuario@correo.com">
           @if (form.controls.correo.touched && form.controls.correo.invalid) {
             <small class="text-danger">{{ msg(form.controls.correo) }}</small>
@@ -46,8 +46,8 @@
         </div>
         
         <div class="mb-3">
-          <label class="form-label small">Teléfono</label>
-                    <input type="tel" inputmode="tel" class="form-control" formControlName="telefono" maxlength="20"
+          <label class="form-label small" for="registro-telefono">Teléfono</label>
+                    <input id="registro-telefono" type="tel" inputmode="tel" class="form-control" formControlName="telefono" maxlength="20"
                  autocomplete="tel" placeholder="0991234567 o +593991234567">
           @if (form.controls.telefono.touched && form.controls.telefono.invalid) {
             <small class="text-danger">{{ msg(form.controls.telefono) }}</small>
@@ -56,8 +56,8 @@
 
         @if (esFreelancer) {
           <div class="mb-3">
-            <label class="form-label small">Profesión</label>
-            <select class="form-select" formControlName="id_profesion">
+            <label class="form-label small" for="registro-id-profesion">Profesión</label>
+            <select id="registro-id-profesion" class="form-select" formControlName="id_profesion">
               @if (form.controls.id_profesion.touched && form.controls.id_profesion.invalid) {
               <small class="text-danger">Selecciona tu profesión.</small>
             }
@@ -69,8 +69,8 @@
             </select>
           </div>
           <div class="mb-3">
-            <label class="form-label small">Descripción profesional</label>
-            <textarea class="form-control" rows="2" formControlName="descripcion" maxlength="500" 
+            <label class="form-label small" for="registro-descripcion">Descripción profesional</label>
+            <textarea id="registro-descripcion" class="form-control" rows="2" formControlName="descripcion" maxlength="500" 
             placeholder="Cuéntanos sobre tu experiencia (mínimo 20 caracteres)..."></textarea>
             <div class="d-flex justify-content-between">
               @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
@@ -80,28 +80,29 @@
             </div>
           </div>
           <div class="mb-3">
-            <label class="form-label small">Años de experiencia</label>
-            <input type="number" min="0" max="60" step="1" class="form-control" formControlName="experiencia">
+            <label class="form-label small" for="registro-experiencia">Años de experiencia</label>
+            <input id="registro-experiencia" type="number" min="0" max="60" step="1" class="form-control" formControlName="experiencia">
             @if (form.controls.experiencia.touched && form.controls.experiencia.invalid) {
               <small class="text-danger">Ingresa un número entero entre 0 y 60.</small>
             }
           </div>
         } @else {
           <div class="mb-3">
-            <label class="form-label small">Empresa (opcional)</label>
-            <input type="text" class="form-control" formControlName="empresa" placeholder="Nombre de tu empresa" maxlength="30">
+            <label class="form-label small" for="registro-empresa">Empresa (opcional)</label>
+            <input id="registro-empresa" type="text" class="form-control" formControlName="empresa" placeholder="Nombre de tu empresa" maxlength="30">
           </div>
           <div class="mb-3">
-            <label class="form-label small">Dirección (opcional)</label>
-            <input type="text" class="form-control" formControlName="direccion" placeholder="Ciudad, dirección" maxlength="100">
+            <label class="form-label small" for="registro-direccion">Dirección (opcional)</label>
+            <input id="registro-direccion" type="text" class="form-control" formControlName="direccion" placeholder="Ciudad, dirección" maxlength="100">
           </div>
         }
         <!-- Actualizada para mostrar las contraseñas -->
         <div class="row">
           <div class="col-12 col-sm-6 mb-3">
-            <label class="form-label small">Contraseña</label>
+            <label class="form-label small" for="registro-contrasena">Contraseña</label>
             <div class="input-group">
-              <input 
+              <input
+                id="registro-contrasena" 
                 [type]="verContrasena() ? 'text' : 'password'" 
                 class="form-control border-end-0" 
                 formControlName="contrasena" maxlength="64" autocomplete="new-password"
@@ -116,9 +117,10 @@
           </div>
 
           <div class="col-12 col-sm-6 mb-3">
-            <label class="form-label small">Confirmar</label>
+            <label class="form-label small" for="registro-confirmar">Confirmar</label>
             <div class="input-group">
-              <input 
+              <input
+                id="registro-confirmar" 
                 [type]="verConfirmar() ? 'text' : 'password'" 
                 class="form-control border-end-0" 
                 formControlName="confirmar" maxlength="64" autocomplete="new-password"

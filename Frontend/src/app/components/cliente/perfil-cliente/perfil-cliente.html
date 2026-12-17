@@ -25,19 +25,19 @@
         <div class="col-lg-6">
           <h6 class="mb-3">Información personal</h6>
           <div class="mb-3">
-            <label class="form-label small">Nombre completo</label>
-            <input class="form-control bg-dark text-light border-secondary" formControlName="nombre" [readonly]="!editando()" maxlength="100">
+            <label class="form-label small" for="perfil-cliente-nombre">Nombre completo</label>
+            <input id="perfil-cliente-nombre" class="form-control bg-dark text-light border-secondary" formControlName="nombre" [readonly]="!editando()" maxlength="100">
              @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
               <small class="text-danger">{{ msg(form.controls.nombre) }}</small>
             }
           </div>
           <div class="mb-3">
-            <label class="form-label small">Correo electrónico</label>
-            <input class="form-control bg-dark text-light border-secondary" formControlName="correo" readonly>
+            <label class="form-label small" for="perfil-cliente-correo">Correo electrónico</label>
+            <input id="perfil-cliente-correo" class="form-control bg-dark text-light border-secondary" formControlName="correo" readonly>
           </div>
           <div>
-            <label class="form-label small">Teléfono</label>
-            <input class="form-control bg-dark text-light border-secondary" formControlName="telefono" [readonly]="!editando()" type="tel" maxlength="20">
+            <label class="form-label small" for="perfil-cliente-telefono">Teléfono</label>
+            <input id="perfil-cliente-telefono" class="form-control bg-dark text-light border-secondary" formControlName="telefono" [readonly]="!editando()" type="tel" maxlength="20">
              @if (form.controls.telefono.touched && form.controls.telefono.invalid) {
               <small class="text-danger">{{ msg(form.controls.telefono) }}</small>
             }
@@ -46,16 +46,16 @@
         <div class="col-lg-6">
           <h6 class="mb-3">Información de empresa</h6>
           <div class="mb-3">
-            <label class="form-label small">Empresa</label>
-            <input class="form-control bg-dark text-light border-secondary" formControlName="empresa" [readonly]="!editando()" maxlength="30">
+            <label class="form-label small" for="perfil-cliente-empresa">Empresa</label>
+            <input id="perfil-cliente-empresa" class="form-control bg-dark text-light border-secondary" formControlName="empresa" [readonly]="!editando()" maxlength="30">
           </div>
           <div class="mb-3">
-            <label class="form-label small">Dirección</label>
-            <input class="form-control bg-dark text-light border-secondary" formControlName="direccion" [readonly]="!editando()" maxlength="100">
+            <label class="form-label small" for="perfil-cliente-direccion">Dirección</label>
+            <input id="perfil-cliente-direccion" class="form-control bg-dark text-light border-secondary" formControlName="direccion" [readonly]="!editando()" maxlength="100">
           </div>
           <div>
-            <label class="form-label small">Contraseña</label>
-            <input class="form-control bg-dark text-light border-secondary" value="********" readonly>
+            <label class="form-label small" for="perfil-cliente-contrasena">Contraseña</label>
+            <input id="perfil-cliente-contrasena" class="form-control bg-dark text-light border-secondary" value="********" readonly>
             <small style="color:#6e9e85;">El cambio de contraseña estará disponible próximamente.</small>
           </div>
         </div>
